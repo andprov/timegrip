@@ -23,11 +23,7 @@ class DeleteProjectInteractor:
         self.timer_gateway = timer_gateway
         self.access_service = access_service
 
-    async def __call__(
-        self,
-        current_user_id: UUID,
-        project_id: UUID,
-    ) -> None:
+    async def __call__(self, current_user_id: UUID, project_id: UUID) -> None:
         await self.access_service.ensure_active_user(user_id=current_user_id)
         project = await self.project_gateway.get_project_by_id(id=project_id)
         if project is None:

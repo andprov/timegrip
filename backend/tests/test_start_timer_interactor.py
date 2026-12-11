@@ -86,10 +86,7 @@ def _make_dto(**overrides):
 
 
 @pytest.mark.asyncio
-async def test_start_timer_success(
-    start_timer_interactor,
-    mock_timer_gateway,
-):
+async def test_start_timer_success(start_timer_interactor, mock_timer_gateway):
     start_timer_dto = _make_dto()
     result = await start_timer_interactor(
         current_user_id=TEST_USER_ID,

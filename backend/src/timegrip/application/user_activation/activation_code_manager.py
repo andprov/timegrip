@@ -27,10 +27,7 @@ def seconds_until_code_resend(activation_code: ActivationCode | None) -> int:
 
 
 class ActivationCodeManager:
-    def __init__(
-        self,
-        activation_code_gateway: ActivationCodeGateway,
-    ) -> None:
+    def __init__(self, activation_code_gateway: ActivationCodeGateway) -> None:
         self.activation_code_gateway = activation_code_gateway
 
     async def __call__(self, user_id: UUID) -> str:

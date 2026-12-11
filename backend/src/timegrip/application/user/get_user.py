@@ -24,10 +24,7 @@ class GetUserByIdInteractor:
     def __init__(self, user_gateway: UserGateway) -> None:
         self.user_gateway = user_gateway
 
-    async def __call__(
-        self,
-        current_user_id: UUID,
-    ) -> GetUserResponseDTO:
+    async def __call__(self, current_user_id: UUID) -> GetUserResponseDTO:
         user = await self.user_gateway.get_user_by_id(id=current_user_id)
         if user is None:
             logger.warning(f"User with id {current_user_id} not found")

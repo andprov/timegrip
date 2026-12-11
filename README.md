@@ -110,7 +110,7 @@ backend, emails such as sign-up activation codes are written to the
 `outbox_email` service log instead of being sent. Then start the stack:
 
 ```bash
-docker compose -f docker-compose.dev.yml up -d --build
+docker compose -f compose.dev.yaml up -d --build
 ```
 
 Open `http://localhost/`. The API reference is at `http://localhost/api/docs`.
@@ -120,7 +120,7 @@ load [tools/seed/seed.sql](tools/seed/seed.sql) and sign in as
 `user@example.com` / `Passw0rd`:
 
 ```bash
-docker compose -f docker-compose.dev.yml exec -T db psql -U postgres -d timegrip < tools/seed/seed.sql
+docker compose -f compose.dev.yaml exec -T db psql -U postgres -d timegrip < tools/seed/seed.sql
 ```
 
 ## Documentation

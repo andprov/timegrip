@@ -41,10 +41,7 @@ def mock_access_service():
 
 
 @pytest.fixture
-def get_all_user_timers_interactor(
-    mock_timer_gateway,
-    mock_access_service,
-):
+def get_all_user_timers_interactor(mock_timer_gateway, mock_access_service):
     return GetAllUserTimersInteractor(
         timer_gateway=mock_timer_gateway,
         access_service=mock_access_service,

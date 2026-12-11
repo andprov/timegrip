@@ -46,9 +46,9 @@ Key configuration files:
   alias, port 3000, and the `/api` development proxy.
 - `frontend/tsconfig*.json`: TypeScript project references and compiler checks.
   `frontend/.oxlintrc.json`: oxlint rules.
-- `docker-compose.yml`: production stack using the latest pre-built
+- `compose.yaml`: production stack using the latest pre-built
   application and official service images, always pulled on `up`.
-  `docker-compose.dev.yml`: application source builds, HTTP only, and a host
+  `compose.dev.yaml`: application source builds, HTTP only, and a host
   DB port.
 - `.env.example`: application, database, JWT, SMTP, domain, and certbot
   settings. `seo.config.example.json`: instance-specific frontend SEO template.
@@ -251,7 +251,7 @@ From the repository root:
 ```bash
 cp .env.example .env
 # Set SECRET_KEY and EMAIL_SENDER_BACKEND=console in .env.
-docker compose -f docker-compose.dev.yml up -d --build
+docker compose -f compose.dev.yaml up -d --build
 ```
 
 Open `http://localhost/`; API docs are at `http://localhost/api/docs`. This
@@ -264,7 +264,7 @@ Optional seed data creates one active user, 10 projects, and about three months
 of entries. Re-running it replaces prior seed data:
 
 ```bash
-docker compose -f docker-compose.dev.yml exec -T db psql -U postgres -d timegrip < tools/seed/seed.sql
+docker compose -f compose.dev.yaml exec -T db psql -U postgres -d timegrip < tools/seed/seed.sql
 ```
 
 Sign in as `user@example.com` / `Passw0rd`.

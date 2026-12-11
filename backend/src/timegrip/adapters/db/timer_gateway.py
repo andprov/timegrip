@@ -212,10 +212,7 @@ class DatabaseTimerGateway(TimerGateway):
             for timer in timers
         ]
 
-    async def get_running_timer_by_user(
-        self,
-        user_id: UUID,
-    ) -> Timer | None:
+    async def get_running_timer_by_user(self, user_id: UUID) -> Timer | None:
         stmt = select(TimerDBModel).where(
             TimerDBModel.user_id == user_id,
             TimerDBModel.end_time.is_(None),

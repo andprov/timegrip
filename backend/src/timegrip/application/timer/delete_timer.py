@@ -20,11 +20,7 @@ class DeleteTimerInteractor:
         self.timer_gateway = timer_gateway
         self.access_service = access_service
 
-    async def __call__(
-        self,
-        current_user_id: UUID,
-        timer_id: UUID,
-    ) -> None:
+    async def __call__(self, current_user_id: UUID, timer_id: UUID) -> None:
         await self.access_service.ensure_active_user(user_id=current_user_id)
         timer = await self.timer_gateway.get_timer_by_id(id=timer_id)
         if timer is None:
