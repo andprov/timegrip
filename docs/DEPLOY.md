@@ -63,7 +63,7 @@ the frontend, and nginx in front of them all. Every service uses
 `pull_policy: always`, so every `up` checks for and downloads the current
 image. Gateway configuration and startup scripts are mounted from `gateway/`;
 no custom gateway image is built. Keep this directory next to
-`docker-compose.yml`.
+`compose.yaml`.
 
 The site works over HTTP until the first certificate exists. The `certbot`
 service requests it for `DOMAIN` and `DOMAIN_ALIASES` right after nginx
@@ -109,8 +109,8 @@ docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > b
 ```
 
 To connect from the host anyway, publish the port in
-`docker-compose.override.yml` next to `docker-compose.yml`; Compose merges it
-automatically, and it survives replacing `docker-compose.yml` on update:
+`compose.override.yaml` next to `compose.yaml`; Compose merges it
+automatically, and it survives replacing `compose.yaml` on update:
 
 ```yaml
 services:
@@ -124,7 +124,7 @@ The data lives in the `postgres_data` Docker volume.
 ## SEO
 
 Landing page SEO is instance-specific and lives outside of git, like `.env`.
-[docker-compose.yml](../docker-compose.yml) mounts `seo.config.json` from its
+[compose.yaml](../compose.yaml) mounts `seo.config.json` from its
 own directory; the sample is
 [seo.config.example.json](../seo.config.example.json).
 
@@ -157,16 +157,16 @@ container:
 docker compose restart frontend
 ```
 
-[docker-compose.yml](../docker-compose.yml) requires the file. Set
+[compose.yaml](../compose.yaml) requires the file. Set
 `SEO_CONFIG_FILE` in `.env` to use another path, or
 `SEO_CONFIG_FILE=/dev/null` to run without SEO tags.
-[docker-compose.dev.yml](../docker-compose.dev.yml) runs without SEO unless
+[compose.dev.yaml](../compose.dev.yaml) runs without SEO unless
 `SEO_CONFIG_FILE` is set. The Vite dev server and `npm run build` never add
 SEO tags.
 
 ## Run locally from source
 
-[docker-compose.dev.yml](../docker-compose.dev.yml) builds the backend and
+[compose.dev.yaml](../compose.dev.yaml) builds the backend and
 frontend images from the working tree, pulls the official nginx image, and runs
 the same services as production, except `certbot`: HTTP on `localhost`,
 Postgres published on `127.0.0.1:5433`. Gateway configuration and scripts are
@@ -174,7 +174,7 @@ mounted from `gateway/` and applied when the nginx container starts.
 
 ```bash
 cp .env.example .env
-docker compose -f docker-compose.dev.yml up -d --build
+docker compose -f compose.dev.yaml up -d --build
 ```
 
 `.env` is also used by local backend development, see
@@ -185,7 +185,7 @@ repo root and pass it:
 
 ```bash
 cp seo.config.example.json seo.config.json
-SEO_CONFIG_FILE=./seo.config.json docker compose -f docker-compose.dev.yml up -d
+SEO_CONFIG_FILE=./seo.config.json docker compose -f compose.dev.yaml up -d
 ```
 
 Everything is reached through nginx on port `80`:
@@ -196,4 +196,4 @@ Everything is reached through nginx on port `80`:
 
 The `cleanup` worker is one-shot, so its container loops it with a
 `sleep` in between runs (see the `cleanup` service command in
-[docker-compose.yml](../docker-compose.yml), interval hardcoded to 3600s).
+[compose.yaml](../compose.yaml), interval hardcoded to 3600s).

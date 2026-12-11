@@ -86,7 +86,7 @@ PGPASSWORD=postgres psql -h localhost -U postgres -d timegrip -f tools/seed/seed
 Load it against a Docker Compose deployment (no host DB port needed):
 
 ```bash
-docker compose -f docker-compose.dev.yml exec -T db psql -U postgres -d timegrip < tools/seed/seed.sql
+docker compose -f compose.dev.yaml exec -T db psql -U postgres -d timegrip < tools/seed/seed.sql
 ```
 
 ## Run DEV frontend
