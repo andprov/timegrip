@@ -34,10 +34,7 @@ class StopTimerInteractor:
         self.timer_gateway = timer_gateway
         self.access_service = access_service
 
-    async def __call__(
-        self,
-        current_user_id: UUID,
-    ) -> StopTimerResponseDTO:
+    async def __call__(self, current_user_id: UUID) -> StopTimerResponseDTO:
         await self.access_service.ensure_active_user(user_id=current_user_id)
         running_timer = await self.timer_gateway.get_running_timer_by_user(
             user_id=current_user_id,

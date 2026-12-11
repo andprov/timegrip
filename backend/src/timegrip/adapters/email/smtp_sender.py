@@ -16,12 +16,7 @@ class SMTPEmailSender(EmailSenderGateway):
     def __init__(self, config: EmailConfig) -> None:
         self.config = config
 
-    async def send(
-        self,
-        to_email: str,
-        subject: str,
-        body: str,
-    ) -> None:
+    async def send(self, to_email: str, subject: str, body: str) -> None:
         message = EmailMessage()
         message["From"] = formataddr(
             (self.config.from_name, self.config.from_email),

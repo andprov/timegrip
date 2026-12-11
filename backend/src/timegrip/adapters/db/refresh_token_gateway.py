@@ -38,10 +38,7 @@ class DatabaseRefreshTokenGateway(RefreshTokenGateway):
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
 
-    async def add_token(
-        self,
-        refresh_token: RefreshToken,
-    ) -> RefreshToken:
+    async def add_token(self, refresh_token: RefreshToken) -> RefreshToken:
         row = RefreshTokenDBModel(
             user_id=refresh_token.user_id,
             token_hash=refresh_token.token_hash,
@@ -56,10 +53,7 @@ class DatabaseRefreshTokenGateway(RefreshTokenGateway):
         logger.info(f"Add refresh token | [user_id: {row.user_id}]")
         return _to_entity(row)
 
-    async def get_token_by_hash(
-        self,
-        token_hash: str,
-    ) -> RefreshToken | None:
+    async def get_token_by_hash(self, token_hash: str) -> RefreshToken | None:
         stmt = select(RefreshTokenDBModel).filter_by(token_hash=token_hash)
         result = await self.session.scalars(stmt)
         row = result.one_or_none()
@@ -97,10 +91,7 @@ class DatabaseRefreshTokenGateway(RefreshTokenGateway):
         await self.session.commit()
         logger.info(f"Revoke all refresh tokens | [user_id: {user_id}]")
 
-    async def get_active_for_user(
-        self,
-        user_id: UUID,
-    ) -> list[RefreshToken]:
+    async def get_active_for_user(self, user_id: UUID) -> list[RefreshToken]:
         stmt = (
             select(RefreshTokenDBModel)
             .where(

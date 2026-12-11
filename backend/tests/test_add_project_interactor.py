@@ -67,9 +67,7 @@ async def test_add_project_with_defaults(
 
 
 @pytest.mark.asyncio
-async def test_add_project_with_valid_color(
-    add_project_interactor,
-):
+async def test_add_project_with_valid_color(add_project_interactor):
     add_project_dto = AddProjectRequestDTO(
         name="Website Redesign",
         color=ProjectColor.BLUE.value,
@@ -99,9 +97,7 @@ async def test_add_project_with_invalid_color(
 
 
 @pytest.mark.asyncio
-async def test_add_project_with_billing_settings(
-    add_project_interactor,
-):
+async def test_add_project_with_billing_settings(add_project_interactor):
     add_project_dto = AddProjectRequestDTO(
         name="Website Redesign",
         hourly_rate=Decimal("50.00"),

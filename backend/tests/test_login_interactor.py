@@ -95,10 +95,7 @@ async def test_login_rejects_wrong_password(
 
 
 @pytest.mark.asyncio
-async def test_login_allows_inactive_user(
-    login_interactor,
-    mock_user_gateway,
-):
+async def test_login_allows_inactive_user(login_interactor, mock_user_gateway):
     mock_user_gateway.get_user_by_email.return_value = User(
         id=TEST_USER_ID,
         email=Email("user@example.com"),

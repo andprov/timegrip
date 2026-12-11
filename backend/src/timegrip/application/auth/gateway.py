@@ -7,17 +7,11 @@ from timegrip.entities.refresh_token import RefreshToken
 
 class RefreshTokenGateway(Protocol):
     @abstractmethod
-    async def add_token(
-        self,
-        refresh_token: RefreshToken,
-    ) -> RefreshToken:
+    async def add_token(self, refresh_token: RefreshToken) -> RefreshToken:
         raise NotImplementedError
 
     @abstractmethod
-    async def get_token_by_hash(
-        self,
-        token_hash: str,
-    ) -> RefreshToken | None:
+    async def get_token_by_hash(self, token_hash: str) -> RefreshToken | None:
         raise NotImplementedError
 
     @abstractmethod
@@ -33,10 +27,7 @@ class RefreshTokenGateway(Protocol):
         raise NotImplementedError
 
     @abstractmethod
-    async def get_active_for_user(
-        self,
-        user_id: UUID,
-    ) -> list[RefreshToken]:
+    async def get_active_for_user(self, user_id: UUID) -> list[RefreshToken]:
         raise NotImplementedError
 
     @abstractmethod

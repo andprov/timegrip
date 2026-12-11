@@ -51,10 +51,7 @@ class TimerGateway(Protocol):
         raise NotImplementedError
 
     @abstractmethod
-    async def get_running_timer_by_user(
-        self,
-        user_id: UUID,
-    ) -> Timer | None:
+    async def get_running_timer_by_user(self, user_id: UUID) -> Timer | None:
         raise NotImplementedError
 
     @abstractmethod

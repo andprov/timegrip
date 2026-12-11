@@ -159,9 +159,7 @@ async def test_update_project_skips_timer_check_when_already_archived(
 
 
 @pytest.mark.asyncio
-async def test_update_project_set_color(
-    update_project_interactor,
-):
+async def test_update_project_set_color(update_project_interactor):
     update_project_dto = UpdateProjectRequestDTO(
         id=TEST_PROJECT_ID,
         color=ProjectColor.GREEN.value,
@@ -224,9 +222,7 @@ async def test_update_project_not_found(
 
 
 @pytest.mark.asyncio
-async def test_update_project_set_hourly_rate(
-    update_project_interactor,
-):
+async def test_update_project_set_hourly_rate(update_project_interactor):
     update_project_dto = UpdateProjectRequestDTO(
         id=TEST_PROJECT_ID,
         hourly_rate=Decimal("75.00"),
