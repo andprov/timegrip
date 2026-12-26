@@ -271,11 +271,14 @@ Sign in as `user@example.com` / `Passw0rd`.
 
 ## CI, release, and deployment
 
-- `.github/workflows/ci.yml` runs on branch pushes: backend `uv sync --locked`,
-  Ruff, Black check, and pytest; frontend `npm ci`, oxlint, and build. CI uses
-  Python 3.13 and Node.js 22.
-- Pushes to `main` additionally build and push multi-architecture
-  (`amd64`/`arm64`) backend and frontend images to GHCR. Gateway services use
+- On pushes to `dev`, `.github/workflows/ci.yml` runs backend `uv sync --locked`,
+  Ruff, Black check, and pytest; frontend `npm ci`, oxlint, and build. These
+  jobs use Python 3.13 and Node.js 22.
+- Promote the exact commit that passed CI on `dev` to `main` with a
+  fast-forward. Before publishing, the workflow checks that the latest `dev`
+  push CI run for that SHA succeeded. It then builds and pushes
+  multi-architecture (`amd64`/`arm64`) backend and frontend images to GHCR.
+  Gateway services use
   official images directly and are not built or published by the project.
 - A tag `vX.Y.Z` triggers the release job. The tag must equal `v` plus
   `project.version` in `backend/pyproject.toml`, and the same commit must
@@ -332,4 +335,3 @@ change, verify and update the corresponding statements in this guide.
   updates, and runtime SEO behavior.
 - FastAPI controller descriptions/schemas and frontend EN/RU locale files when
   changing API or user-facing behavior.
-  
