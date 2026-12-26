@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches: [dev, main]
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
 
 concurrency:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   backend:
     name: Backend lint and tests
-    if: github.ref_type == 'branch'
+    if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -32,7 +32,7 @@ jobs:
 
   frontend:
     name: Frontend lint and build
-    if: github.ref_type == 'branch'
+    if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -48,9 +48,43 @@ jobs:
       - run: npm run lint
       - run: npm run build
 
+  verify-dev-ci:
+    name: Verify CI passed on dev
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check CI for this commit
+        run: |
+          for attempt in {1..20}; do
+            result=$(gh api --method GET \
+              "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+              -f branch=dev -f event=push -f head_sha="$GITHUB_SHA" \
+              -F per_page=1 \
+              --jq '.workflow_runs[0] | if . == null then "missing" elif .status == "completed" then .conclusion else "pending" end')
+
+            case "$result" in
+              success) exit 0 ;;
+              pending|missing)
+                echo "Waiting for CI on dev for $GITHUB_SHA ($result)"
+                if [ "$attempt" -lt 20 ]; then sleep 15; fi
+                ;;
+              *)
+                echo "::error::CI on dev for $GITHUB_SHA concluded with: $result"
+                exit 1
+                ;;
+            esac
+          done
+
+          echo "::error::No successful CI run on dev for $GITHUB_SHA after waiting"
+          exit 1
+
   images:
     name: Publish ${{ matrix.image }} image
-    needs: [backend, frontend]
+    needs: verify-dev-ci
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
