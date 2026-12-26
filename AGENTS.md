@@ -72,7 +72,7 @@ A Docker Compose deployment contains:
 - `cleanup`: `python -m timegrip.workers.cleanup` deletes stale refresh tokens,
   unconfirmed users, and old outbox email. The command itself is one-shot;
   Compose wraps it in an hourly loop.
-- `frontend`: unprivileged nginx serving the static SPA. At container startup,
+- `frontend`: official nginx image serving the static SPA. At container startup,
   an entrypoint script applies the mounted SEO config to `index.html` and
   generates `robots.txt` and `sitemap.xml`.
 - `nginx`: official nginx image with mounted configuration and startup script.
