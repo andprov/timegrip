@@ -274,9 +274,9 @@ Sign in as `user@example.com` / `Passw0rd`.
 - On pushes to `dev`, `.github/workflows/ci.yml` runs backend `uv sync --locked`,
   Ruff, Black check, and pytest; frontend `npm ci`, oxlint, and build. These
   jobs use Python 3.13 and Node.js 22.
-- Promote the exact commit that passed CI on `dev` to `main` with a
-  fast-forward. Before publishing, the workflow checks that the latest `dev`
-  push CI run for that SHA succeeded. It then builds and pushes
+- Before publishing from `main`, the workflow requires a successful `dev`
+  push CI run for the commit itself or for its second parent if the merge
+  preserves that parent's exact Git tree. It then builds and pushes
   multi-architecture (`amd64`/`arm64`) backend and frontend images to GHCR.
   Gateway services use
   official images directly and are not built or published by the project.
